@@ -237,5 +237,13 @@ RAMA 6: feature/arquitectura-flexbox (Subactividad 6)
 3. **Tarjeta de producto resistente a diferentes longitudes de texto:**  
    La combinación de `.card { display: flex; flex-direction: column; height: 100%; }` con `flex-grow: 1;` en el contenedor de texto (`.card__description`) permite que el texto absorba dinámicamente todo el espacio sobrante. Este efecto de "resorte invisible" nivela automáticamente los bloques de precio y el botón de compra en la misma línea horizontal en todas las tarjetas de la vitrina, independientemente de si una descripción tiene dos líneas o cinco líneas de contenido.
 
----
-*Documentación consolidada y validada según el instrumento de evaluación del SENA.*
+## Hallazgos: Grid CSS Avanzado
+
+1. **¿Por qué usar `grid-template-areas` hace que el código sea más legible para un humano?**
+   Porque permite representar visualmente la estructura de la página directamente en el código CSS como un mapa (`"header header"`, `"sidebar contenido"`, `"footer footer"`). Cualquier desarrollador entiende de un vistazo dónde va cada sección sin calcular números de líneas.
+
+2. **¿Qué magia matemática ocurre cuando combinas `auto-fit` con `minmax()` en una galería?**
+   Al usar `repeat(auto-fit, minmax(280px, 1fr))`, el navegador calcula cuántas columnas de mínimo `280px` caben en el espacio disponible. Si sobra espacio que no alcanza para una columna nueva, `1fr` reparte ese espacio sobrante equitativamente entre las tarjetas visibles sin necesidad de Media Queries.
+
+3. **¿Cuál es la regla de oro moderna para decidir cuándo usar Grid y cuándo usar Flexbox?**
+   Se usa **Grid** para la macro-arquitectura bidimensional (filas y columnas simultáneas del layout general o galerías) y **Flexbox** para los micro-layouts unidimensionales (alinear elementos en una sola fila o columna dentro de encabezados, menús o tarjetas).

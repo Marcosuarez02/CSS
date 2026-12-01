@@ -1,13 +1,10 @@
 /* Componente: Pie de Página (.footer) */
 .footer {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
     background-color: var(--color-secundario);
     color: var(--color-fondo);
     padding: var(--espaciado-grande);
-    flex-wrap: wrap;
     gap: var(--espaciado-medio);
+    grid-area: footer;
 }
 
 .footer__copy {
@@ -16,7 +13,6 @@
 }
 
 .footer__list {
-    display: flex;
     gap: var(--espaciado-medio);
     list-style: none;
     margin: 0;

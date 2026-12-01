@@ -15,38 +15,46 @@ body {
     font-size: var(--fuente-pequena);
     color: var(--color-texto);
     margin: 0;
+    
+    
 }
+
 
 /* Macro-arquitectura: Layout Global */
 .header {
     background-image: url("img/header.jpg");
+    grid-area: header;
+
 }
 
 .app-layout {
-    display: flex;
-    flex-direction: column;
+    display: grid;
     min-height: 100vh;
+    display: grid;
+  /* Define 2 columnas (ej. una barra lateral de 250px y el resto flexible) */
+  grid-template-columns: 250px 1fr; 
+  /* Separa cada fila en sus propias comillas y deja espacios entre áreas */
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: 
+    "header header"
+    "aside main"
+    "footer footer";
+    gap: var(--espaciado-medio);
 }
 
-.main-wrapper {
-    display: flex;
-    flex: 1;
-    width: 100%;
-}
 
 .main {
-    flex: 1;
     background-color: var(--color-fondo);
     padding: var(--espaciado-grande);
-    display: flex;
-    flex-direction: column;
     gap: var(--espaciado-grande);
-}
+    grid-area: main;
+    width: 100%;
+    }
 
 /* Vitrina de productos flexible */
 .products {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: var(--espaciado-grande);
 }
 
@@ -56,7 +64,8 @@ body {
     border: 1px solid var(--color-secundario);
     border-radius: 8px;
     padding: var(--espaciado-medio);
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto;
     justify-content: space-between;
     align-items: center;
 }
@@ -65,4 +74,17 @@ body {
     color: var(--color-texto);
     font-size: var(--fuente-mediana);
     margin: 0;
+}
+.products{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--espaciado-grande);
+}
+.header__list{
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    justify-content: start;
+    align-items: center;
+    gap: var(--espaciado-medio);
 }
