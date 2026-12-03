@@ -4,7 +4,7 @@
     background-image: url("../img/header.jpg");
     background-size: cover;
     background-position: center;
-    padding: 30px 80px;
+    padding: 10px var(--espaciado-medio);
 }
 
 .header__title {
@@ -16,16 +16,13 @@
 
 .nav__list,
 .header__list {
-    gap: var(--espaciado-medio);
     list-style: none;
-    margin: 15px;
-    padding: 0px;
-    width: 100px;
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: max-content;
-    justify-content: start;
-    align-items: center;
+    margin: 0;
+    padding: 10px 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
     gap: var(--espaciado-medio);
 }
 

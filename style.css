@@ -28,33 +28,33 @@ body {
 }
 
 .app-layout {
-    display: grid;
-    min-height: 100vh;
-    display: grid;
-  /* Define 2 columnas (ej. una barra lateral de 250px y el resto flexible) */
-  grid-template-columns: 250px 1fr; 
-  /* Separa cada fila en sus propias comillas y deja espacios entre áreas */
-  grid-template-rows: auto 1fr auto;
-  grid-template-areas: 
-    "header header"
-    "aside main"
-    "footer footer";
-    gap: var(--espaciado-medio);
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  gap: var(--espaciado-pequeno);
+  grid-template-areas:
+    "header"
+    "sidebar"
+    "main"
+    "footer";
 }
-
 
 .main {
     background-color: var(--color-fondo);
     padding: var(--espaciado-grande);
+    display: flex;
+    flex-direction: column;
     gap: var(--espaciado-grande);
     grid-area: main;
     width: 100%;
-    }
+    height: 100%;
+}
 
 /* Vitrina de productos flexible */
 .products {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
     gap: var(--espaciado-grande);
 }
 
@@ -64,8 +64,9 @@ body {
     border: 1px solid var(--color-secundario);
     border-radius: 8px;
     padding: var(--espaciado-medio);
-    display: grid;
-    grid-template-columns: 1fr auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-medio);
     justify-content: space-between;
     align-items: center;
 }
@@ -75,16 +76,43 @@ body {
     font-size: var(--fuente-mediana);
     margin: 0;
 }
-.products{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--espaciado-grande);
-}
-.header__list{
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: max-content;
-    justify-content: start;
-    align-items: center;
-    gap: var(--espaciado-medio);
+
+/* Media Query: Tablet y Escritorio (768px+) */
+@media (min-width: 768px) {
+    .app-layout {
+        grid-template-columns: 250px 1fr;
+        grid-template-rows: auto 1fr auto;
+        gap: var(--espaciado-medio);
+        grid-template-areas:
+            "header header"
+            "sidebar main"
+            "footer footer";
+    }
+
+    .header {
+        padding: 20px var(--espaciado-grande);
+    }
+
+    .nav__list,
+    .header__list {
+        flex-direction: row;
+    }
+
+    .menu-lateral {
+        padding: var(--espaciado-grande);
+    }
+
+    .cart {
+        flex-direction: row;
+    }
+
+    .footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .footer__list {
+        flex-direction: row;
+    }
 }

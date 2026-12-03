@@ -247,3 +247,14 @@ RAMA 6: feature/arquitectura-flexbox (Subactividad 6)
 
 3. **¿Cuál es la regla de oro moderna para decidir cuándo usar Grid y cuándo usar Flexbox?**
    Se usa **Grid** para la macro-arquitectura bidimensional (filas y columnas simultáneas del layout general o galerías) y **Flexbox** para los micro-layouts unidimensionales (alinear elementos en una sola fila o columna dentro de encabezados, menús o tarjetas).
+
+## Hallazgos: Mobile First y Media Queries
+
+1. **¿Por qué la etiqueta `viewport` es la llave maestra del diseño responsivo?**
+   Sin `<meta name="viewport" content="width=device-width, initial-scale=1.0">`, los navegadores móviles simulan una pantalla ancha de escritorio (alrededor de 980px) y reducen todo el sitio como una miniatura, impidiendo que las Media Queries detecten el ancho físico real del teléfono. Al incluirla, el navegador iguala el ancho lógico del documento al ancho real del dispositivo con escala `1.0`, activando correctamente los puntos de quiebre responsivos.
+
+2. **¿Qué diferencia de impacto en rendimiento (CPU/Red) existe entre programar con `min-width` (Mobile First) versus `max-width` (Desktop First)?**
+   Con **Desktop First (`max-width`)**, el celular debe descargar, parsear y aplicar primero todas las reglas complejas de escritorio (múltiples columnas, espaciados grandes y layouts pesados) para luego calcular y sobrescribir esas mismas reglas con estilos simples de una columna, desperdiciando ciclos de CPU y provocando recalculos de renderizado (*reflows*/*repaints*). Con **Mobile First (`min-width`)**, los estilos base son ligeros y directos para pantallas pequeñas, y el navegador del celular ni siquiera activa los bloques `@media (min-width: 768px)` ni ejecuta sobrescrituras innecesarias, optimizando el renderizado inicial.
+
+3. **¿Cómo lograron tus áreas de Grid (`grid-template-areas`) reorganizar zonas completas del HTML sin tener que mover etiquetas físicas en el documento?**
+   Cada sección semántica (`header`, `menu-lateral`, `main`, `footer`) está vinculada a un nombre lógico mediante `grid-area`. Esto desacopla el orden físico en el HTML del orden visual en pantalla: en móvil `.app-layout` dibuja una sola columna (`"header"`, `"sidebar"`, `"main"`, `"footer"`), y a partir de `768px` la Media Query redefine únicamente el mapa `grid-template-areas` a dos columnas (`"header header"`, `"sidebar main"`, `"footer footer"`), reubicando el `<aside>` a la izquierda del `<main>` sin alterar una sola etiqueta del HTML.
